@@ -1,6 +1,16 @@
-# mlops-registry
+<p align="center"><img src="assets/banner.png" alt="mlops-registry banner" width="100%"></p>
 
-**A minimal local MLOps loop — train a model, register versioned artifacts with metrics, promote to production, and load by stage.**
+<h1 align="center">mlops-registry</h1>
+<p align="center"><b>A minimal local MLOps loop — train a model, register versioned artifacts with metrics, promote to production, and load by stage.</b></p>
+
+<p align="center">
+  <a href="https://github.com/vivekghodekar001/mlops-registry/actions/workflows/ci.yml"><img src="https://github.com/vivekghodekar001/mlops-registry/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/python-3.11-blue" alt="Python 3.11">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
+  <a href="https://mlops-registry.vercel.app"><img src="https://img.shields.io/badge/demo-live-brightgreen" alt="Live demo"></a>
+</p>
+
+<p align="center">🚀 <b>Live demo:</b> <a href="https://mlops-registry.vercel.app">https://mlops-registry.vercel.app</a></p>
 
 ## Features
 - Training pipeline on a synthetic classification dataset with held-out metrics
@@ -17,7 +27,7 @@ Registry.promote ─► stage = production ─► Registry.load_production
 
 ## Quickstart
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/vivekghodekar001/mlops-registry.git
 cd mlops-registry
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt pytest
@@ -59,3 +69,7 @@ Tests: 2 passed.
 
 ## Tech stack
 Python, NumPy, scikit-learn, pytest. MIT license.
+
+---
+
+<p align="right"><sub>Demo project · synthetic/bundled data · metrics measured from local runs</sub></p>
