@@ -27,6 +27,7 @@ A local-first model registry with immutable versions, staging/production stages 
 - Random forest 0.765 accuracy on held-out wines
 - Browser lifecycle demo persisted in localStorage
 - Production-alias loading semantics
+- Input-first: train on your own CSV, then score values you type
 
 ## Architecture
 
