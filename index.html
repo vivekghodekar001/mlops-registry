@@ -1,5 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>mlops-registry</title><style>:root{--bg:#0c1a1c;--card:#12262a;--ink:#e6f4f1;--mut:#8fb3ad;--line:#1f3a3f;--acc:#0891b2;--hdr:rgba(12,26,28,.94)}
+<title>mlops-registry — Model Registry Demo</title>
+<meta name="description" content="Train a model on your own CSV and register it with experiment metrics in a lightweight MLOps registry demo.">
+<link rel="icon" href="assets/logo.webp">
+<style>:root{--bg:#0c1a1c;--card:#12262a;--ink:#e6f4f1;--mut:#8fb3ad;--line:#1f3a3f;--acc:#0891b2;--hdr:rgba(12,26,28,.94)}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink)}
 header{position:sticky;top:0;z-index:10;background:var(--hdr);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hbar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 18px}
@@ -72,10 +75,10 @@ body.minimal .card,body.minimal .kpi{box-shadow:none;border-radius:12px}
 body.minimal .hbar img{box-shadow:none}
 </style></head><body class="neu spatial">
 <header><div class="hbar"><img src="assets/logo.webp" alt="mlops-registry logo"><div><b>mlops-registry</b><div class="sub">Train. Register. Promote. Load.</div></div><span class="chip"><b>0.765</b> RF accuracy · UCI Wine</span></div>
-<div class="tabs"><button class="tab on" data-p="p0">Pipeline</button><button class="tab" data-p="p1">Model card</button><button class="tab" data-p="p2">Data & methods</button></div></header>
+<div class="tabs"><button type="button" class="tab on" data-p="p0">Pipeline</button><button type="button" class="tab" data-p="p1">Model card</button><button type="button" class="tab" data-p="p2">Data & methods</button></div></header>
 <main><section class="pane on" id="p0">
 <div class="grid"><div class="card"><h3>Model lifecycle — your data or real wines</h3>
-<div class="row"><button class="go" id="train">1a · Train on 400 real wines</button></div>
+<div class="row"><button type="button" class="go" id="train">1a · Train on 400 real wines</button></div>
 <label>…or paste your CSV (header row, numeric columns, last column = label)</label>
 <textarea id="mycsv" rows="5">hours_studied,attendance,score
 2,60,45
@@ -88,12 +91,12 @@ body.minimal .hbar img{box-shadow:none}
 7,88,80
 1,40,35
 10,98,97</textarea>
-<div class="row"><label style="margin:0">Positive if label ≥</label><input type="number" id="lth" value="60" step="any" style="width:100px"><button class="ghost" id="trainmine">1b · Train on my CSV</button></div>
-<div class="row"><button class="ghost" id="reg">2 · Register</button><button class="ghost" id="prom">3 · Promote</button></div>
+<div class="row"><label style="margin:0">Positive if label ≥</label><input type="number" id="lth" value="60" step="any" style="width:100px"><button type="button" class="ghost" id="trainmine">1b · Train on my CSV</button></div>
+<div class="row"><button type="button" class="ghost" id="reg">2 · Register</button><button type="button" class="ghost" id="prom">3 · Promote</button></div>
 <div id="out"></div></div>
-<div class="card"><h3>Registry</h3><div id="regout"></div><button class="ghost" id="reset">Reset registry</button>
+<div class="card"><h3>Registry</h3><div id="regout"></div><button type="button" class="ghost" id="reset">Reset registry</button>
 <h3 style="margin-top:14px">Score with the production model</h3><div id="scoreinputs"><p class="mut">Promote a model to production, then enter values here.</p></div>
-<button class="go" id="load">Load production &amp; score my values</button><div id="sout"></div></div></div></section><section class="pane" id="p1">
+<button type="button" class="go" id="load">Load production &amp; score my values</button><div id="sout"></div></div></div></section><section class="pane" id="p1">
 <div class="kpis"><div class="kpi"><b>0.6925</b><span>Logistic acc</span></div><div class="kpi"><b>0.765</b><span>Random forest acc</span></div><div class="kpi"><b>0.774</b><span>RF F1</span></div><div class="kpi"><b>400</b><span>Test wines</span></div></div>
 <div class="card" style="margin-top:14px"><h3>Registry semantics</h3><p>Versions are immutable; stages move staging → production; loading resolves the production alias. The browser demo trains logistic regression on 400 exported real wine rows with an 80/20 split and persists the registry in localStorage.</p></div></section><section class="pane" id="p2">
 <div class="card"><h3>Dataset</h3><p><b>UCI Wine Quality (red)</b> — Real physicochemical measurements of 1,599 red wines; target is quality >= 6. Source: <a href="https://archive.ics.uci.edu/dataset/186/wine+quality">UCI</a>.</p>
