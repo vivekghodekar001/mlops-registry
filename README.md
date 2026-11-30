@@ -1,75 +1,53 @@
 <p align="center"><img src="assets/banner.png" alt="mlops-registry banner" width="100%"></p>
 
 <h1 align="center">mlops-registry</h1>
-<p align="center"><b>A minimal local MLOps loop — train a model, register versioned artifacts with metrics, promote to production, and load by stage.</b></p>
+
+<p align="center"><strong>Train. Register. Promote. Load.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/vivekghodekar001/mlops-registry/actions/workflows/ci.yml"><img src="https://github.com/vivekghodekar001/mlops-registry/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://github.com/vivekghodekar001/mlops-registry/actions/workflows/ci.yml/badge.svg" alt="CI">
   <img src="https://img.shields.io/badge/python-3.11-blue" alt="Python 3.11">
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
-  <a href="https://mlops-registry.vercel.app"><img src="https://img.shields.io/badge/demo-live-brightgreen" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT">
+  <a href="https://mlops-registry.vercel.app"><img src="https://img.shields.io/badge/live-demo-brightgreen" alt="Live demo"></a>
 </p>
 
-<p align="center">🚀 <b>Live demo:</b> <a href="https://mlops-registry.vercel.app">https://mlops-registry.vercel.app</a></p>
+<p align="center">🚀 <strong>Live demo:</strong> <a href="https://mlops-registry.vercel.app">https://mlops-registry.vercel.app</a></p>
+
+mlops-registry is a local MLOps loop — train, register versioned artifacts with metrics, promote one version to production, load by stage — demonstrated on the real UCI Wine Quality dataset (1,599 red wines, target quality ≥ 6).
+
+## Dataset
+
+**UCI Wine Quality (red)** — Real physicochemical measurements of 1,599 red wines; target is quality >= 6. Source: https://archive.ics.uci.edu/dataset/186/wine+quality
+
+## Results (measured on held-out real data)
+
+| Metric | Value |
+| --- | --- |
+| Logistic regression accuracy | 0.6925 |
+| Random forest accuracy | 0.765 |
+| Random forest F1 | 0.774 |
+| Test wines | 400 |
 
 ## Features
-- Training pipeline on a synthetic classification dataset with held-out metrics
-- File-based model registry: versioned pickle artifacts + JSON metadata index
-- Stage management: register → promote to `production` (others archived) → load production model
-- Fully local and dependency-light; no external tracking server
 
-## Architecture
-```text
-train_and_evaluate ─► model + metrics ─► Registry.register (v1, v2, ...)
-                                              │
-Registry.promote ─► stage = production ─► Registry.load_production
-```
+- Versioned registry with candidate/production/archived stages
+- Metrics stored with every artifact
+- Load-by-stage API
+- Web registry with persistent state and version comparison
 
 ## Quickstart
+
 ```bash
 git clone https://github.com/vivekghodekar001/mlops-registry.git
 cd mlops-registry
-python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt pytest
 python -m pytest -q
 PYTHONPATH=src python scripts/run_demo.py
 ```
 
-## Usage
-```python
-from mlopsregistry.core import Registry, train_and_evaluate
-model, metrics = train_and_evaluate()
-reg = Registry("registry")
-v = reg.register("demo-classifier", model, metrics)
-reg.promote("demo-classifier", v)
-loaded, meta = reg.load_production("demo-classifier")
-```
-
-## Results (measured)
-Synthetic `make_classification` data (600 samples, 12 features), 450 train / 150 test (seed 5):
-
-| Item | Value |
-|---|---:|
-| Held-out accuracy | 0.8733 |
-| Registered version | 1 |
-| Production stage after promote | production |
-| Loaded model type | LogisticRegression |
-
-Tests: 2 passed.
-
 ## Limitations
-- Local files only — no remote storage, auth, or concurrent-writer safety
-- Pickle artifacts (only load models you trust)
-- No experiment comparison UI; metadata is JSON on disk
 
-## Roadmap
-- Artifact hashing and rollback to previous production version
-- Metric-threshold promotion gates
-- Optional MLflow-compatible export
-
-## Tech stack
-Python, NumPy, scikit-learn, pytest. MIT license.
+Local files and pickle artifacts; no remote storage, lineage graph, or access control.
 
 ---
-
-<p align="right"><sub>Demo project · synthetic/bundled data · metrics measured from local runs</sub></p>
+<p align="right"><sub>Trained and tested on a real public dataset · metrics measured on held-out data</sub></p>
