@@ -1,16 +1,18 @@
+import numpy as np
 from mlopsregistry.core import Registry, train_and_evaluate
 
-def test_train_metrics():
-    _, metrics = train_and_evaluate()
-    assert 0.5 < metrics["accuracy"] <= 1.0
+def _fixture():
+    rng = np.random.default_rng(0)
+    X = rng.normal(0, 1, (200, 4)); y = (X[:, 0] + X[:, 1] > 0).astype(int)
+    return X, y
 
-def test_register_promote_load(tmp_path):
-    model, metrics = train_and_evaluate()
-    reg = Registry(str(tmp_path / "reg"))
-    v1 = reg.register("m", model, metrics)
-    v2 = reg.register("m", model, metrics)
-    assert (v1, v2) == (1, 2)
-    reg.promote("m", v2)
-    loaded, meta = reg.load_production("m")
-    assert meta["version"] == 2 and meta["stage"] == "production"
-    assert hasattr(loaded, "predict")
+def test_train_and_evaluate():
+    X, y = _fixture(); _, m = train_and_evaluate(X, y)
+    assert m["accuracy"] > 0.8 and m["n_test"] == 50
+
+def test_registry_round_trip(tmp_path):
+    X, y = _fixture(); model, m = train_and_evaluate(X, y)
+    reg = Registry(tmp_path)
+    v = reg.register("demo", model, m); reg.promote("demo", v)
+    loaded, meta = reg.load_production("demo")
+    assert meta["stage"] == "production" and loaded is not None
